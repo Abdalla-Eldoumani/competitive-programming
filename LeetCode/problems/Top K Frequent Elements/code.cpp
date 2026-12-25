@@ -1,7 +1,7 @@
 #define sz(x)  (int)(x).size()
 #define all(x) (x).begin(), (x).end()
 
-// Hash map approach: O(n) time complexity, O(n) space complexity
+// Hash map and heap approach: O(n log n) time complexity at worst, O(n) space complexity
 class Solution {
 public:
     vector<int> topKFrequent(vector<int>& nums, int k) {
