@@ -19,26 +19,26 @@ public:
 */
 
 // Recursive Solution
-class Solution {
-public:
-    vector<int> postorder(Node* root) {
-        vector<int> res;
-        
-        postOrder(root, res);
+// class Solution {
+// public:
+//     vector<int> postorder(Node* root) {
+//         vector<int> res;
 
-        return res;
-    }
+//         postOrder(root, res);
 
-    void postOrder(Node* root, vector<int>& res) {
-        if (root == nullptr) return;
+//         return res;
+//     }
 
-        for (Node* child : root->children) {
-            postOrder(child, res);
-        }
+//     void postOrder(Node* root, vector<int>& res) {
+//         if (root == nullptr) return;
 
-        res.push_back(root->val);
-    }
-};
+//         for (Node* child : root->children) {
+//             postOrder(child, res);
+//         }
+
+//         res.push_back(root->val);
+//     }
+// };
 
 // Iterative Solution
 class Solution {
