@@ -3,8 +3,8 @@
 77 solved. Each folder holds the solution and a screenshot of the
 problem statement, so the repository reads on its own without visiting the site.
 
-| # | Problem | Solution | Language | Solved |
-|--:|:--------|:---------|:---------|:-------|
+| # | Problem | Solution | Language | Added |
+| --: | :-------- | :--------- | :--------- | :------ |
 | 1 | [ACM ICPC Team](problems/ACM%20ICPC%20Team) | [`code.cpp`](problems/ACM%20ICPC%20Team/code.cpp) | C++ | 2026-01-24 |
 | 2 | [Almost Sorted](problems/Almost%20Sorted) | [`code.cpp`](problems/Almost%20Sorted/code.cpp) | C++ | 2025-10-10 |
 | 3 | [AND Product](problems/AND%20Product) | [`code.cpp`](problems/AND%20Product/code.cpp) | C++ | 2025-08-03 |
