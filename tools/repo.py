@@ -1,12 +1,7 @@
-"""Facts both tools need, in one place so they cannot disagree.
+"""What the index generator and the layout checker both need to know.
 
-The index generator and the layout checker used to keep separate extension
-lists, which meant a language one of them knew about could still fail the other.
-Adding a language is now one line in LANGUAGES.
-
-Anything not listed still counts as a solution and is named after its own
-extension, so a new language shows up correctly and never fails CI. The checker
-reports it as a notice, which is the nudge to add it here.
+A solution in a language that isn't in LANGUAGES still counts. The index names
+it after its extension, and the checker says so without failing.
 """
 
 from __future__ import annotations
@@ -15,43 +10,7 @@ import os
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-LANGUAGES = {
-    ".c": "C",
-    ".cpp": "C++", ".cc": "C++", ".cxx": "C++",
-    ".cs": "C#",
-    ".java": "Java",
-    ".kt": "Kotlin",
-    ".scala": "Scala",
-    ".go": "Go",
-    ".rs": "Rust",
-    ".swift": "Swift",
-    ".dart": "Dart",
-    ".py": "Python",
-    ".rb": "Ruby",
-    ".php": "PHP",
-    ".js": "JavaScript",
-    ".ts": "TypeScript",
-    ".sql": "SQL",
-    ".sh": "Bash",
-    ".pl": "Perl",
-    ".hs": "Haskell",
-    ".ml": "OCaml",
-    ".fs": "F#",
-    ".ex": "Elixir", ".exs": "Elixir",
-    ".erl": "Erlang",
-    ".clj": "Clojure",
-    ".rkt": "Racket",
-    ".lua": "Lua",
-    ".jl": "Julia",
-    ".r": "R",
-    ".d": "D",
-    ".pas": "Pascal",
-    ".groovy": "Groovy",
-    ".f90": "Fortran", ".f95": "Fortran",
-    ".cob": "COBOL",
-    ".vb": "Visual Basic",
-    ".asm": "Assembly", ".s": "Assembly",
-}
+LANGUAGES = {".c": "C", ".cpp": "C++", ".sh": "Bash", ".sql": "SQL", ".ts": "TypeScript"}
 
 IMAGES = {".png", ".jpg", ".jpeg", ".gif", ".webp"}
 
