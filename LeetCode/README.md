@@ -3,8 +3,8 @@
 88 solved. Each folder holds the solution and a screenshot of the
 problem statement, so the repository reads on its own without visiting the site.
 
-| # | Problem | Solution | Language | Solved |
-|--:|:--------|:---------|:---------|:-------|
+| # | Problem | Solution | Language | Added |
+| --: | :-------- | :--------- | :--------- | :------ |
 | 1 | [3Sum](problems/3Sum) | [`code.cpp`](problems/3Sum/code.cpp) | C++ | 2026-08-21 |
 | 2 | [3Sum Closest](problems/3Sum%20Closest) | [`code.cpp`](problems/3Sum%20Closest/code.cpp) | C++ | 2026-08-31 |
 | 3 | [4Sum](problems/4Sum) | [`code.cpp`](problems/4Sum/code.cpp) | C++ | 2026-08-22 |
@@ -37,13 +37,13 @@ problem statement, so the repository reads on its own without visiting the site.
 | 30 | [Find Missing Elements](problems/Find%20Missing%20Elements) | [`code.cpp`](problems/Find%20Missing%20Elements/code.cpp) | C++ | 2025-12-17 |
 | 31 | [Find Mode in Binary Search Tree](problems/Find%20Mode%20in%20Binary%20Search%20Tree) | [`code.cpp`](problems/Find%20Mode%20in%20Binary%20Search%20Tree/code.cpp) | C++ | 2025-09-29 |
 | 32 | [Fizz Buzz](problems/Fizz%20Buzz) | [`code.cpp`](problems/Fizz%20Buzz/code.cpp) | C++ | 2025-08-30 |
-| 33 | [Function Composition](problems/Function%20Composition) | [`code.cpp`](problems/Function%20Composition/code.cpp) | C++ | 2026-02-02 |
+| 33 | [Function Composition](problems/Function%20Composition) | [`code.ts`](problems/Function%20Composition/code.ts) | TypeScript | 2026-02-02 |
 | 34 | [Game Play Analysis I](problems/Game%20Play%20Analysis%20I) | [`code.sql`](problems/Game%20Play%20Analysis%20I/code.sql) | SQL | 2025-10-14 |
 | 35 | [Guess Number Higher or Lower](problems/Guess%20Number%20Higher%20or%20Lower) | [`code.cpp`](problems/Guess%20Number%20Higher%20or%20Lower/code.cpp) | C++ | 2025-08-25 |
 | 36 | [Happy Number](problems/Happy%20Number) | [`code.cpp`](problems/Happy%20Number/code.cpp) | C++ | 2025-08-20 |
 | 37 | [Height Checker](problems/Height%20Checker) | [`code.cpp`](problems/Height%20Checker/code.cpp) | C++ | 2026-02-08 |
 | 38 | [Intersection of Two Linked Lists](problems/Intersection%20of%20Two%20Linked%20Lists) | [`code.cpp`](problems/Intersection%20of%20Two%20Linked%20Lists/code.cpp) | C++ | 2025-08-18 |
-| 39 | [Invalid Tweets](problems/Invalid%20Tweets) | [`code.cpp`](problems/Invalid%20Tweets/code.cpp) | C++ | 2026-02-05 |
+| 39 | [Invalid Tweets](problems/Invalid%20Tweets) | [`code.sql`](problems/Invalid%20Tweets/code.sql) | SQL | 2026-02-05 |
 | 40 | [Left and Right Sum Differences](problems/Left%20and%20Right%20Sum%20Differences) | [`code.cpp`](problems/Left%20and%20Right%20Sum%20Differences/code.cpp) | C++ | 2026-01-03 |
 | 41 | [Long Pressed Name](problems/Long%20Pressed%20Name) | [`code.cpp`](problems/Long%20Pressed%20Name/code.cpp) | C++ | 2026-01-18 |
 | 42 | [Longest Consecutive Sequence](problems/Longest%20Consecutive%20Sequence) | [`code.cpp`](problems/Longest%20Consecutive%20Sequence/code.cpp) | C++ | 2026-08-28 |
