@@ -1,22 +1,22 @@
 // Set Approach
-class Solution {
-public:
-    int getCommon(vector<int>& nums1, vector<int>& nums2) {
-        unordered_set<int> numSet;
-        
-        for (int num : nums1) {
-            numSet.insert(num);
-        }
+// class Solution {
+// public:
+//     int getCommon(vector<int>& nums1, vector<int>& nums2) {
+//         unordered_set<int> numSet;
 
-        for (int num : nums2) {
-            if (numSet.count(num)) {
-                return num;
-            }
-     }
+//         for (int num : nums1) {
+//             numSet.insert(num);
+//         }
 
-        return -1;
-    }
-};
+//         for (int num : nums2) {
+//             if (numSet.count(num)) {
+//                 return num;
+//             }
+//      }
+
+//         return -1;
+//     }
+// };
 
 // Two-pointer Approach
 class Solution {
