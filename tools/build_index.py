@@ -1,7 +1,8 @@
-"""Regenerate the README stats block and the per-platform problem indexes.
+"""Regenerate the README table and the per-platform problem indexes.
 
-Everything is derived: the tree gives the problem list, extensions give the
-language, git history gives the solve dates. Nothing is recorded by hand.
+The tree gives the problem list, extensions give the language, and git history
+gives the day each folder was added. Problems stay in one flat folder per
+platform because moving one between topics would break every link to it.
 
     python tools/build_index.py           rewrite the generated files
     python tools/build_index.py --check   fail if they are stale (CI)
@@ -12,7 +13,9 @@ from __future__ import annotations
 import argparse
 import collections
 import datetime as dt
+import json
 import os
+import re
 import subprocess
 import sys
 import urllib.parse
@@ -25,10 +28,9 @@ PLATFORMS = repo.platforms()
 BEGIN = "<!-- BEGIN GENERATED: {} -->"
 END = "<!-- END GENERATED: {} -->"
 
-# Each platform's own brand colour, so the badge row is scannable at a glance.
-# A platform added later just gets the neutral grey.
-BADGE_COLOURS = {"CodeForces": "1f8acb", "LeetCode": "ffa116", "HackerRank": "2ec866"}
-DEFAULT_COLOUR = "555"
+# Folder name to problem id and rating. A folder that isn't in here gets a dash.
+with open(os.path.join(REPO, "tools", "codeforces.json"), encoding="utf-8") as fh:
+    CODEFORCES = json.load(fh)
 
 
 class Problem:
@@ -37,7 +39,7 @@ class Problem:
         self.name = name
         self.sources = sources
         self.images = images
-        self.solved: dt.date | None = None
+        self.added: dt.date | None = None
 
     @property
     def path(self) -> str:
@@ -51,14 +53,6 @@ class Problem:
             if lang not in seen:
                 seen.append(lang)
         return seen
-
-    @property
-    def lines(self) -> int:
-        total = 0
-        for src in self.sources:
-            with open(os.path.join(REPO, self.path, src), encoding="utf-8", errors="replace") as fh:
-                total += sum(1 for line in fh if line.strip())
-        return total
 
 
 def collect() -> list[Problem]:
@@ -79,11 +73,10 @@ def collect() -> list[Problem]:
     return problems
 
 
-def solved_dates() -> dict[str, dt.date]:
+def added_dates() -> dict[str, dt.date]:
     """Map each problem directory to the date its first file landed in git.
 
-    Renames are followed so that tidying a filename later does not reset the
-    date a problem was actually solved.
+    Renames are followed, so tidying a folder's name does not reset its date.
     """
     out = subprocess.run(
         ["git", "-c", "core.quotepath=false", "log", "--reverse", "-M",
@@ -117,55 +110,41 @@ def link(path: str, label: str) -> str:
     return f"[{label}]({urllib.parse.quote(path)})"
 
 
+def codeforces_cells(name: str) -> list[str]:
+    if name not in CODEFORCES:
+        return ["-", "-"]
+    problem, rating = CODEFORCES[name]
+    contest, letter = re.fullmatch(r"(\d+)(\w+)", problem).groups()
+    return [f"[{problem}](https://codeforces.com/problemset/problem/{contest}/{letter})", str(rating)]
+
+
 def platform_index(platform: str, problems: list[Problem]) -> str:
     rows = [p for p in problems if p.platform == platform]
+    table = [
+        ["#", "Problem", "Solution", "Language", "Added"],
+        ["--:", ":--------", ":---------", ":---------", ":------"],
+    ]
+    for i, p in enumerate(rows, 1):
+        sources = ", ".join(
+            link(f"problems/{p.name}/{s}", f"`{s}`") for s in p.sources
+        )
+        added = p.added.isoformat() if p.added else "-"
+        table.append([str(i), link(f"problems/{p.name}", p.name), sources,
+                      ", ".join(p.languages), added])
+    if platform == "CodeForces":
+        extra = [["Id", "Rating"], [":---", "-------:"]] + [codeforces_cells(p.name) for p in rows]
+        for row, cells in zip(table, extra):
+            row[2:2] = cells
     lines = [
         f"# {platform}",
         "",
         f"{len(rows)} solved. Each folder holds the solution and a screenshot of the",
         "problem statement, so the repository reads on its own without visiting the site.",
         "",
-        "| # | Problem | Solution | Language | Solved |",
-        "|--:|:--------|:---------|:---------|:-------|",
     ]
-    for i, p in enumerate(rows, 1):
-        sources = ", ".join(
-            link(f"problems/{p.name}/{s}", f"`{s}`") for s in p.sources
-        )
-        solved = p.solved.isoformat() if p.solved else "-"
-        lines.append(
-            f"| {i} | {link(f'problems/{p.name}', p.name)} | {sources} "
-            f"| {', '.join(p.languages)} | {solved} |"
-        )
+    lines += ["| " + " | ".join(row) + " |" for row in table]
     lines.append("")
     return "\n".join(lines)
-
-
-def histogram(problems: list[Problem], width: int = 40) -> list[str]:
-    per_month = collections.Counter(
-        p.solved.strftime("%Y-%m") for p in problems if p.solved
-    )
-    if not per_month:
-        return []
-    peak = max(per_month.values())
-    lines = []
-    for month in _months_between(min(per_month), max(per_month)):
-        count = per_month.get(month, 0)
-        # Months with no activity are drawn as gaps rather than dropped, so a
-        # break in the chart reads as a break rather than as missing data.
-        bar = "#" * max(1, round(count / peak * width)) if count else ""
-        lines.append(f"{month}  {bar} {count}".rstrip())
-    return lines
-
-
-def _months_between(first: str, last: str) -> list[str]:
-    year, month = (int(x) for x in first.split("-"))
-    end_year, end_month = (int(x) for x in last.split("-"))
-    out = []
-    while (year, month) <= (end_year, end_month):
-        out.append(f"{year:04d}-{month:02d}")
-        year, month = (year + 1, 1) if month == 12 else (year, month + 1)
-    return out
 
 
 def stats_block(problems: list[Problem]) -> str:
@@ -175,43 +154,18 @@ def stats_block(problems: list[Problem]) -> str:
         for lang in p.languages:
             by_language[lang] += 1
 
-    total = len(problems)
-    badges = [f"![Problems](https://img.shields.io/badge/problems-{total}-555)"]
-    for platform in PLATFORMS:
-        count = by_platform.get(platform, 0)
-        colour = BADGE_COLOURS.get(platform, DEFAULT_COLOUR)
-        badges.append(
-            f"![{platform}](https://img.shields.io/badge/{platform}-{count}-{colour})"
-        )
-
     lines = [
-        " ".join(badges),
-        "",
         "| Platform | Solved | Index |",
         "|:---------|-------:|:------|",
     ]
     for platform in PLATFORMS:
         count = by_platform.get(platform, 0)
         lines.append(f"| {platform} | {count} | [browse]({platform}/README.md) |")
-    lines += [f"| **Total** | **{total}** | |", ""]
+    lines += [f"| **Total** | **{len(problems)}** | |", ""]
 
     lines.append("Languages: " + ", ".join(
         f"{lang} ({count})" for lang, count in by_language.most_common()
     ))
-
-    dated = [p.solved for p in problems if p.solved]
-    if dated:
-        span = f"{min(dated).isoformat()} to {max(dated).isoformat()}"
-        total_lines = sum(p.lines for p in problems)
-        lines += [
-            "",
-            f"Span: {span}. {total_lines:,} lines of solution code.",
-        ]
-
-    chart = histogram(problems)
-    if chart:
-        lines += ["", "```", "Problems solved per month", ""] + chart + ["```"]
-
     return "\n".join(lines)
 
 
@@ -249,9 +203,9 @@ def main() -> int:
     args = parser.parse_args()
 
     problems = collect()
-    dates = solved_dates()
+    dates = added_dates()
     for p in problems:
-        p.solved = dates.get(p.path)
+        p.added = dates.get(p.path)
 
     stale = False
     for platform in PLATFORMS:
