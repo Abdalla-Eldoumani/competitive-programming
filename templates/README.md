@@ -3,14 +3,11 @@
 | File | Use for |
 |:-----|:--------|
 | [`codeforces.cpp`](codeforces.cpp) | Every Codeforces problem. Fast I/O, aliases, multi-test loop, debug macro. |
-| [`codeforces-fast.cpp`](codeforces-fast.cpp) | A measured TLE, or any problem needing a real data structure. |
 | [`hackerrank.cpp`](hackerrank.cpp) | HackerRank, which hands you a function signature rather than stdin. |
 | [`leetcode.cpp`](leetcode.cpp) | LeetCode, which links a class against its own driver. |
+| [`leetcode-prelude.h`](leetcode-prelude.h) | Compiling a LeetCode solution on your own machine. |
 
-Copy the file into the problem, delete the sections you do not need. In the
-toolkit every section is independent, so deleting one leaves the rest working.
-The two exceptions: they all use the aliases and macros at the top, and the
-hash containers need `custom_hash`.
+Copy the file into the problem, delete what you do not need.
 
 ## What actually matters
 
@@ -21,25 +18,6 @@ hash containers need `custom_hash`.
 3. If it still times out, the complexity is wrong. Nothing below fixes that.
 
 Everything past this point is a smaller effect than any of those three.
-
-## In the toolkit
-
-| Structure | Cost | For |
-|:----------|:-----|:----|
-| `DSU` | ~O(1) amortised | connectivity, Kruskal, grouping |
-| `Fenwick` | O(log n) | point add, prefix or range sum |
-| `SegTree` | O(log n) | point assign, range query on any associative merge |
-| `SparseTable` | O(1) query | static range min/max/gcd, idempotent merges only |
-| `mpow` / `minv` | O(log e) | modular power and inverse, prime modulus |
-| `sieve` | O(n log log n) | smallest prime factor, then O(log x) factorisation |
-| `zfunc` | O(n) | prefix matching, substring search, periodicity |
-| `dijkstra` | O(m log n) | shortest paths, non-negative weights |
-| `ordered_set` | O(log n) | `order_of_key`, `find_by_order`, which `std::set` lacks |
-| `fast_map` | ~3x insert | `gp_hash_table`, open addressed |
-
-`SegTree` and `SparseTable` hardcode their merge: change `merge` at the top of
-the struct. `SegTree` also has an `id`, which must stay the identity of whatever
-`merge` you put in, or empty ranges return the wrong answer.
 
 ## Codeforces judge
 
@@ -61,7 +39,7 @@ The rest of the usual pragma folklore does not survive contact with this judge:
   template carrying that line gets a Compilation Error rather than a speedup.
   Moving it above the includes or before `optimize` does not help; only the
   `-mavx2` command-line flag does, and you cannot pass flags to a judge. Fixed
-  in GCC 15. This is why the toolkit has no `target` pragma.
+  in GCC 15.
 - **`Ofast` is not a better `O3`.** It implies `-ffast-math`, which contracts
   `sqrt` into `fma` and changes results, so it surfaces as a wrong answer
   rather than a crash.
@@ -75,10 +53,10 @@ Checked against g++ 14.2.0 with the judge's own flags, not from memory.
 
 `std::hash` on integers is the identity function, so `unordered_map<int,int>`
 is trivially hackable: an opponent submits keys that all collide and lookups go
-linear. `custom_hash` mixes through splitmix64 with a clock seed, which is not
-knowable when the hack is written.
+linear. A hash that mixes the key with a seed from the clock fixes it, because
+the seed is not knowable when the hack is written.
 
-Required on Codeforces. Pointless on LeetCode and HackerRank, which have no
+Worth it on Codeforces. Pointless on LeetCode and HackerRank, which have no
 hacking phase.
 
 ## LeetCode percentiles
@@ -112,5 +90,3 @@ removed as a storage class in C++17.
   [GCC 14.2 announcement](https://codeforces.com/blog/entry/133046)
 - [Caveats of `optimize("Ofast")` with `target("avx2")`](https://codeforces.com/blog/entry/149099)
 - [Blowing up `unordered_map`](https://codeforces.com/blog/entry/62393)
-- [Faster hash tables with PBDS](https://codeforces.com/blog/entry/60737),
-  [order statistics tree](https://codeforces.com/blog/entry/11080)
