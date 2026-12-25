@@ -10,16 +10,16 @@
  * };
  */
 // O(n) time complexity
-class Solution {
-public:
-    int countNodes(TreeNode* root) {
-        if (root == nullptr) {
-            return 0;
-        }
+// class Solution {
+// public:
+//     int countNodes(TreeNode* root) {
+//         if (root == nullptr) {
+//             return 0;
+//         }
 
-        return 1 + countNodes(root->left) + countNodes(root->right);
-    }
-};
+//         return 1 + countNodes(root->left) + countNodes(root->right);
+//     }
+// };
 
 // O(log^2 n) time complexity
 class Solution {
